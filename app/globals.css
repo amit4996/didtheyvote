@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 45 29% 97%;
+  --foreground: 222 28% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 28% 12%;
+  --primary: 173 62% 24%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 210 22% 93%;
+  --muted-foreground: 217 14% 38%;
+  --accent: 37 88% 55%;
+  --accent-foreground: 222 28% 12%;
+  --destructive: 0 70% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 18% 82%;
+  --input: 214 18% 82%;
+  --ring: 173 62% 24%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .panel {
+    @apply rounded-lg border bg-card p-4 shadow-sm;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-md border px-2 py-1 text-xs font-medium;
+  }
+}
