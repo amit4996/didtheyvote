@@ -289,11 +289,42 @@ Recommended deployment:
 
 Deployment checklist:
 
-1. Create a Supabase project.
-2. Run `supabase/migrations/001_initial_schema.sql`.
-3. Import or adapt seed data from `scripts/`.
-4. Add environment variables in Vercel.
-5. Deploy the repository to Vercel.
+1. Create a GitHub repository for this project and push the current code.
+2. Create a Supabase project on the free tier.
+3. Run `supabase/migrations/001_initial_schema.sql` in your Supabase database.
+4. Seed demo data locally or from the `scripts/seed-run.ts` script.
+5. In Vercel, import the GitHub repository and deploy the app.
+6. Add the required environment variables in Vercel.
+
+### Vercel environment variables
+
+Set these values in your Vercel project settings:
+
+- `NEXT_PUBLIC_SUPABASE_URL` — your Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — your public Supabase anon key
+- `SUPABASE_SERVICE_ROLE_KEY` — Supabase service role key (keep private; used for local scripts and GitHub Actions)
+
+The app uses the anon key at runtime in the browser. The service role key is only needed for server-side seed/backup/insights scripts.
+
+### Seed after deployment
+
+After deploying, run the local seed script once with your `.env.local` values:
+
+```bash
+npm run seed:all
+```
+
+If you are using Supabase directly for production data, run the full import in this order:
+
+1. `parties`
+2. `mps`
+3. `bills`
+4. `votes`
+5. `donations`
+6. `conflict_flags`
+7. `surprise_votes`
+
+If you just want the demo experience, `npm run seed:all` is sufficient.
 
 ## GitHub Actions: scheduled insights & backups
 
